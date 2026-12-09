@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>3일차 HTML 실습</title>
+</head>
+<body>
+
+  <div style="background-color: #f0f0f0; padding: 10px;">
+  <header>
+  	<h1>나의 소개 페이지</h1>
+    <nav>
+    	<a href="#intro">소개</a><br>
+        <a href="#hobby">취미</a><br>
+        <a href="#study">공부</a><br>
+        <a href="#visit-memo">방명록</a>
+    </nav>
+  </header>
+  </div>
+  <br>
+  
+  <main>
+  	<div style="background-color: #f0f0f0; padding: 10px;">
+  		<section id="intro">
+    		<h2>자기 소개</h2>
+    		<p>저는 23살에 현재 <strong>군인</strong>이지만 <br>전역이 70일 조금 넘게 남은 김동민 입니다.<br>대학교로는 상명대학교 컴퓨터과학과 2학년까지 끝마친 상태입니다.</p>
+    	</section>
+    </div><br>
+    <div style="background-color: #f0f0f0; padding: 10px;">
+    	<section id="hobby">
+    		<h2>취미</h2>
+            <ul>
+            	<li>게임</li>
+                <li>HTML 공부</li>
+                <li>독서</li>
+                <li>유튜브 시청</li>
+            </ul>
+            <p>최근 본 유튜브 영상</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/soP05KSlWFM?si=r-wBVEj0o-LGjUwM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+            </iframe>
+        </section>
+    </div><br>
+    <div style="background-color: #f0f0f0; padding: 10px;">
+    	<section id="study">
+    		<h2>현재 하고 있는 공부</h2>
+            <ul>
+            	<li>SQLD</li>
+                <li>HTML</li>
+                <li>JAVA</li>
+            </ul>
+            <h3>주간 일정표</h3>
+            <table border="1">
+            	<thead>
+                	<tr>
+                    	<th colspan="4">주차별 일정표</th>
+                    </tr>
+                </thead>
+                <tbody>
+                	<tr>
+                    	<th>1주차</th>
+                        <td>HTML 4-5일차 진행</td>
+                        <td>SQLD 기본 문법 진행</td>
+                        <td>자바 백준 20문제 풀기</td>
+                    </tr>
+                    <tr>
+                    	<th>2주차</th>
+                        <td>HTML 6-10일차 진행</td>
+                        <td>SQLD 문법 활용 진행</td>
+                        <td>자바 백준 20문제 풀기</td>
+                    </tr>
+                    <tr>
+                    	<th>3주차</th>
+                        <td>HTML 11-15일차 진행</td>
+                        <td>SQLD 복습</td>
+                        <td>자바 백준 20문제 풀기</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div><br>
+    <div style="background-color: #f0f0f0; padding: 10px;">
+    	<section id="visit-memo">
+        	<h2>방명록</h2>
+            <form>
+            	<label for="name">이름: </label>
+                <input type="text" id="name" placeholder = "이름을 적어주세요."><br>
+            	<label for="visiter-email">이메일: </label>
+                <input type="email" id="visiter-email" required placeholder = "example@gmail.com"><br>
+                <label for="date">날짜: </label>
+                <input type="date" id="date"><br>
+                <span>만족도: </span>
+                <input type="radio" id="good" name="review" checked>
+                <label for="good">만족</label>
+                <input type="radio" id="bad" name="review">
+                <label for="bad">불만족</label>
+                <br>
+                <label for="sentence">남길 말</label><br>
+                <textarea id="sentence" rows="10" cols="100"></textarea>
+                <br>
+                <button type="submit">제출하기</button>
+                <button type="reset">초기화</button>
+            </form>
+        </section>    
+    </div>
+    
+    
+  </main>
+  <footer>
+    	<p>만든이: 김동민</p> <br>
+        <span>영상 출처: https://youtu.be/soP05KSlWFM?si=DnzHJ2ajVx3hU1fw</span>
+    </footer>
+</body>
+</html>
