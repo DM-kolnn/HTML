@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>나만의 전역, 자격증 학습 트래커</title>
+  <style>
+    .background {
+      background-color: #96bb81;
+      padding: 20px;
+    }
+    .card {
+      background-color: #fff8e7; /* 글씨가 잘 보이도록 밝은 톤으로 조정 */
+      border: 1px solid black;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px; /* 카드끼리 붙지 않도록 아래 여백 추가 */
+    }
+    .profile-title {
+      font-weight: bold;
+      color: black;
+      margin-top: 8px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .mini-card {
+      background-color: #fff8e7;
+      border: 1px solid black;
+      border-radius: 8px;
+      padding: 15px;
+      flex: 1;
+    }
+    progress {
+      width: 100%;
+      height: 25px;
+      margin-top: 10px;
+    }
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background-color: #1d6fa5;
+    }
+  </style>
+</head>
+<body>
+  <div class="background">
+    <header class="card">
+      <dl>
+        <dt class="profile-title">닉네임</dt>
+        <dd>kolnn</dd>
+        <dt class="profile-title">전공</dt>
+        <dd>컴퓨터과학전공</dd>
+        <dt class="profile-title">목표</dt>
+        <dd>전역 전까지 나만의 사이트 만들어서 공부 기록하기</dd>
+      </dl>
+    </header>
+    
+    <div class="row">
+      <div class="mini-card">
+        <p>SQLD 진행률: <progress value="30" max="100"></progress> 30%</p>
+      </div>
+      <div class="mini-card">
+        <p>JAVA 진행률: <progress value="15" max="100"></progress> 15%</p>
+      </div>
+    </div>
+
+    <details class="card">
+      <summary>오늘 배운 CSS 핵심 내용은 무엇인가요?</summary>
+      <p>display: flex로 카드를 가로로 배치하는 법과 border, padding, border-radius의 역할을 배웠다.</p>
+    </details>
+    <details class="card">
+      <summary>오늘 배운 HTML 핵심 내용은 무엇인가요?</summary>
+      <p>summary와 dl, dt, dd와 같이 구조를 나누고 접고 펼칠 수 있는 태그들을 배웠다.</p>
+    </details>
+    
+    <form>
+      <fieldset class="card">
+        <legend>스터디 신청/질문 폼</legend>
+
+        <label for="study-pick">희망 과목: </label>
+        <input list="subject" id="study-pick" placeholder="과목을 선택하세요"><br><br>
+        <datalist id="subject">
+          <option value="HTML">
+          <option value="SQLD">
+          <option value="JAVA">
+        </datalist>
+
+        <label for="name">이름: </label>
+        <input type="text" id="name" value="kolnn" readonly><br><br>
+
+        <label for="p-number">휴대폰 번호: </label>
+        <input type="tel" id="p-number" placeholder="010-1234-5678" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}" required><br><br>
+
+        <button type="submit" class="submit-btn">제출하기</button>
+      </fieldset>
+    </form>
+  </div>
+</body>
+</html>
