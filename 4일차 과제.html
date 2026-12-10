@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>4일차 종합 과제</title>
+  <style>
+    .card {
+      background-color: #e8f5e9; /* 눈이 편한 연한 초록색 */
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .profile-title {
+      font-weight: bold;
+      color: #2e7d32;
+      margin-top: 8px;
+    }
+    progress {
+      width: 100%;
+      height: 25px;
+      margin-top: 5px;
+    }
+    .faq-box {
+      background-color: #f1f3f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .form {
+      border: 2px solid #4a90e2;
+      border-radius: 10px;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="card">
+    <dl>
+      <dt class="profile-title">닉네임</dt>
+      <dd>kolnn</dd>
+      <dt class="profile-title">전공</dt>
+      <dd>컴퓨터 과학과</dd>
+      <dt class="profile-title">주력 언어</dt>
+      <dd>C(복습해야함), java(공부중), HTML(흥미 느끼는 중)</dd>
+      <dt class="profile-title">목표</dt>
+      <dd>나만의 사이트 만들어서 폰으로 들어가서 체크 하기</dd>
+    </dl>
+  </header>
+
+  <hr>
+  <p>SQLD 진행률: 30% <progress value="30" max="100"></progress></p>
+  <p>JAVA 공부 진행률: 15% <progress value="15" max="100"></progress></p>
+  <hr>
+
+  <details class="faq-box">
+    <summary>오늘의 핵심 포인트</summary>
+    <p>진행률 게이지 바 만들기</p>
+    <p>커서 효과를 사용한 접이식 질문지 만들기</p>
+  </details>
+  <hr>
+
+  <form>
+    <fieldset class="form">
+      <legend>질문하기</legend>
+      <label for="name">이름 :</label>
+      <input type="text" id="name" required><br><br>
+
+      <label for="e-mail">이메일 :</label>
+      <input type="email" id="e-mail" required><br><br>
+
+      <label for="question">질문 사항:</label><br>
+      <textarea id="question" rows="5" cols="50"></textarea><br><br>
+
+      <button type="submit">제출하기</button>
+      <button type="reset">초기화</button>
+    </fieldset>
+  </form>
+
+</body>
+</html>
