@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>kolnn의 전역 & 자기계발 대시보드</title>
+  <style>
+    /* [CSS] 메뉴 클릭 시 부드럽게 스크롤 이동 */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* [CSS] 숲속 안개 느낌의 차분한 연녹색 전체 바탕 */
+    body {
+      background-color: #e8f0e8;
+      font-family: sans-serif;
+      padding: 20px;
+      color: #1b2e23;
+    }
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;              /* 왼쪽 목차와 오른쪽 메인을 가로로 배치 */
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    /* [CSS] 1. 왼쪽: 깊은 숲속 소나무 색상의 세로 네비게이션 */
+    .left-nav {
+      flex: 2;                    /* 전체 폭의 20% 비율 */
+      background-color: #1b4332;  /* 짙은 소나무 그린 */
+      border-radius: 12px;
+      padding: 15px;
+      position: sticky;           /* 스크롤을 내려도 왼쪽 화면에 계속 고정 */
+      top: 20px;
+      display: flex;
+      flex-direction: column;     /* 메뉴 링크들을 위아래 세로 방향으로 배치 */
+      gap: 10px;
+    }
+    .left-nav h3 {
+      color: #d8f3dc;             /* 은은한 새싹 연두색 제목 */
+      margin: 0 0 10px 0;
+      font-size: 16px;
+    }
+    .left-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #2d6a4f;  /* 숲속 이끼 그린 버튼 */
+      font-weight: bold;
+      transition: 0.2s;           /* 색이 부드럽게 바뀌는 효과 */
+    }
+    .left-nav a:hover {
+      background-color: #40916c;  /* 마우스 올리면 싱그러운 초록색으로 밝아짐 */
+      color: #ffd166;             /* 숲속 햇살 같은 골드 글자 포인트 */
+    }
+
+    /* [CSS] 2. 오른쪽: 모든 콘텐츠가 들어가는 메인 영역 */
+    .right-main {
+      flex: 8;                    /* 전체 폭의 80% 비율 */
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #c7d9c9;  /* 연한 풀빛 테두리 */
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      color: #1b4332;             /* 섹션 제목도 짙은 숲속 그린으로 통일 */
+      margin-top: 0;
+    }
+
+    /* [CSS] 진행률 게이지 바 색상도 숲속 그린으로 커스텀 */
+    progress {
+      width: 100%;
+      height: 25px;
+      margin-top: 10px;
+      accent-color: #2d6a4f;      /* 게이지 채워지는 색상을 초록색으로 지정 */
+    }
+    .week-row{
+        display: flex; 
+        gap: 6px;
+        background-color: #f2f8f3;
+    }
+    .day-box {
+            flex: 1;
+            min-height: 110px;
+            border: 1px solid #c7d9c9;
+            border-radius: 8px;
+            padding: 8px;
+            box-sizing: border-box;
+            
+            /* [핵심] 세로 방향 flex로 위(날짜)와 아래(+버튼)를 양끝에 배치 */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+    .plus-btn {
+        /* [핵심] 버튼 자기 자신만 오른쪽 끝으로 정렬 */
+        align-self: flex-end;
+    }
+    .badge-study {
+        background-color: #dbeafe; /* 연한 하늘색 (공부) */
+        color: #1e40af;
+        font-size: 12px;
+        padding: 3px 6px;
+        border-radius: 4px;
+        margin-top: 4px;
+    }
+    .badge-duty {
+        background-color: #d8f3dc; /* 연한 초록색 (일과) */
+        color: #1b4332;
+        font-size: 12px;
+        padding: 3px 6px;
+        border-radius: 4px;
+        margin-top: 4px;
+}
+
+    /* 7열 한 달 달력 격자*/
+    .month-grid{
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+    .month-header div{
+        text-align: center;
+        font-weight: bold;
+        padding: 6px 0;
+        color: #1b4332;;
+    }
+    .month-cell{
+        min-height: 70px;
+        border: 1px solid #c7d9c9;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 13px;
+        background-color: #ffffff;
+    }
+    .today-cell{
+        background-color: #d8f3dc;
+        border: 2px solid #2d6a4f;
+        font-weight: bold;
+    }
+
+    /* [CSS] 자격증 격자(Grid) 및 합격 사진 스타일 */
+    .cert-grid {
+      display: grid;                          /* 바둑판 격자 배치 */
+      grid-template-columns: repeat(3, 1fr);  /* 가로로 3칸씩 균등 배치 */
+      gap: 15px;
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+    .cert-item {
+      background-color: #f2f8f3;              /* 연한 나뭇잎 배경 */
+      border: 2px dashed #74c69d;             /* 산뜻한 그린 점선 테두리 */
+      color: #1b4332;
+      border-radius: 8px;
+      padding: 20px 10px;
+      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cert-item:hover {
+      background-color: #d8f3dc;
+    }
+    .cert-photo {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;          /* 사진 비율이 깨지지 않게 칸에 꽉 채움 */
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* [CSS] 자격증 추가 버튼 숲속 테마 맞춤 */
+    .add-btn {
+      background-color: #2d6a4f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .add-btn:hover {
+      background-color: #1b4332;
+    }
+    /* [CSS] 운동 일기 표 크기 및 테두리 정돈 */
+	.workout-table {
+  	width: 100%;
+  	table-layout: fixed;       /* 8칸의 너비를 균등하게 고정 */
+  	border-collapse: collapse; /* 이중 테두리를 깔끔한 한 줄로 합침 */
+  	text-align: center;
+	}
+	.workout-table th, .workout-table td {
+	  border: 1px solid #c7d9c9;
+	  padding: 8px 4px;
+	}
+	.workout-table th {
+	  background-color: #f2f8f3; /* 숲속 테마 연녹색 헤더 배경 */
+	  color: #1b4332;
+	}
+	/* 칸 안의 드롭다운과 입력창이 칸 밖으로 삐져나가지 않게 맞춤 */
+	.workout-table select, .workout-table input {
+	  width: 100%;
+	  box-sizing: border-box;
+	  padding: 4px;
+	}
+    
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- [HTML] 왼쪽: 오른쪽 메인 각 섹션으로 이어지는 네비게이션 -->
+    <nav class="left-nav">
+      <h3>🌲 대시보드 메뉴</h3>
+      <a href="#sec-dday">🎖️ 전역일 계산기</a>
+      <a href="#sec-calendar">📅 일정 관리</a>
+      <a href="#sec-month-calendar">🗓️ 월간 달력</a>
+      <a href="#sec-workout">💪 운동 일기</a>
+      <a href="#sec-cert">📜 목표 자격증</a>
+    </nav>
+
+    <!-- [HTML] 오른쪽: 메인 콘텐츠 영역 -->
+    <main class="right-main">
+      <!-- 1. 전역일 -->
+      <section id="sec-dday" class="card">
+        <h2>🎖️ 전역 카운트다운 (자동 계산)</h2>
+        <p>남은 전역일: <strong id="d-day">계산중...</strong> | 복무율: <strong id="percent-text">0%</strong></p>
+        <progress id="bar" value="0" max="100"></progress>
+      </section>
+
+      <!-- 2. 일정 관리 -->
+      <section id="sec-calendar" class="card" style="min-height: 200px;">
+        <h2>📅 일정 관리 (공부 / 일과 분리)</h2>
+        <div class="week-row">
+            <div class="day-box">
+                <span id = "week-date-0"></span>
+                <div id="plan-area0"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area0')">+</button>
+            </div>
+            <div class="day-box">
+                <span id = "week-date-1"></span>
+                <div id="plan-area1"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area1')">+</button>
+            </div>
+            <div class="day-box">
+                <span id = "week-date-2"></span>
+                <div id="plan-area2"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area2')">+</button>
+            </div>
+            <div class="day-box">
+                <span id = "week-date-3"></span>
+                <div id="plan-area3"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area3')">+</button>
+            </div>
+            <div class="day-box">
+                <span id = "week-date-4"></span>
+                <div id="plan-area4"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area4')">+</button>
+            </div>
+            <div class="day-box">
+                <span id = "week-date-5"></span>
+                <div id="plan-area5"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area5')">+</button>
+            </div>
+            <div class="day-box">
+                <span id = "week-date-6"></span>
+                <div id="plan-area6"></div>
+                <button type="button" class="plus-btn" onclick="openModal('plan-area6')">+</button>
+            </div>
+        </div>
+
+        <!-- week-row 바깥(아래)으로 이동한 입력 상자 -->
+        <div id="plan-modal" style="display: none; margin-top: 15px; padding: 15px; background-color: #f2f8f3; border: 1px solid #74c69d; border-radius: 8px;">
+          <select id="plan-type">
+            <option value="study">📚 공부 일정</option>
+            <option value="duty">🪖 일과 일정</option>
+          </select>
+          <input type="text" id="plan-text" placeholder="일정 내용을 입력하세요">
+          <button type="button" class="add-btn" onclick="savePlan()">등록</button>
+          <button type="button" onclick="closeModal()">취소</button>
+        </div>
+      </section>
+      
+      <!-- 2-2. 이번 달 전체 캘린더 -->
+      <section id="sec-month-calendar" class = "card">
+          <h2 id="month-title">🗓️ 이번 달 전체 일정</h2>
+          <!-- 요일 헤더 -->
+          <div class = "month-grid month-header">
+            <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+          </div>
+          <div id = "month-grid" class = "month-grid"></div>
+      </section>
+
+      <!-- 3. 운동 기록 -->
+      <section id="sec-workout" class="card" style="min-height: 200px;">
+        <h2>💪운동 일기</h2>
+        <table class = "workout-table">
+        	<thead>
+            	<th colspan="8">💪 이번주 운동 기록</th>
+            </thead>
+            <tbody>
+            	<tr>
+            		<th>요일</th>
+                	<th>월요일</th>
+                	<th>화요일</th>
+                	<th>수요일</th>
+                	<th>목요일</th>
+                	<th>금요일</th>
+                	<th>토요일</th>
+                	<th>일요일</th>
+            	</tr>
+                <tr>
+               		<th>부위 선택</th>
+                	<td>
+                		<select id="part-mon">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                    <td>
+                		<select id="part-tue">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                    <td>
+                		<select id="part-wed">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                    <td>
+                		<select id="part-tur">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                    <td>
+                		<select id="part-fri">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                    <td>
+                		<select id="part-sat">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                    <td>
+                		<select id="part-sun">
+                    		<option>가슴</option>
+                            <option>등</option>
+                            <option>하체</option>
+                            <option>어꺠</option>
+                            <option>유산소</option>
+                            <option>푸시(push)</option>
+                            <option>풀(pull)</option>
+                            <option>휴식</option>
+                         </select>
+                    </td>
+                </tr>
+                <tr>
+  					<th>시간 기록</th>
+  					<td><input type="text" placeholder="예: 60분"></td>
+  					<td><input type="text" placeholder="예: 60분"></td>
+					<td><input type="text" placeholder="예: 60분"></td>
+					<td><input type="text" placeholder="예: 60분"></td>
+					<td><input type="text" placeholder="예: 60분"></td>
+					<td><input type="text" placeholder="예: 60분"></td>
+					<td><input type="text" placeholder="예: 60분"></td>
+			
+                </tr>
+            </tbody>
+        </table>
+      </section>
+
+      <!-- 4. 자격증 -->
+      <section id="sec-cert" class="card">
+        <h2>📜 취득 목표 자격증</h2>
+        <p style="font-size: 13px; color: #52796f;">* 취득한 자격증 칸을 클릭하면 글자가 지워지고 합격 인증 사진을 넣을 수 있습니다.</p>
+
+        <!-- 숨겨진 파일 선택창 -->
+        <input type="file" id="photo-picker" accept="image/*" style="display: none;" onchange="applyPhoto(event)">
+
+        <ul id="cert-list" class="cert-grid">
+          <li class="cert-item" onclick="selectCert(this)">SQLD<br>(데이터베이스)</li>
+          <li class="cert-item" onclick="selectCert(this)">정보처리산업기사</li>
+          <li class="cert-item" onclick="selectCert(this)">컴퓨터활용능력 1급</li>
+          <li class="cert-item" onclick="selectCert(this)">한국사 능력 검정 시험</li>
+        </ul>
+
+        <div style="margin-top: 15px;">
+          <input type="text" id="new-cert" placeholder="새 자격증 이름 입력" style="padding: 8px; width: 220px; border: 1px solid #95d5b2; border-radius: 6px;">
+          <button type="button" class="add-btn" onclick="addCert()">자격증 칸 추가</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 1. [JS] 전역일 자동 계산
+    window.onload = function() {
+      const start = new Date("2025-08-25");
+      const end = new Date("2027-02-24");
+      const today = new Date();
+      
+      //켈린더 날짜 계산
+      const sundayDate = today.getDate() - today.getDay();
+      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+      
+      for(let i=0; i<7; i++){
+          const d = new Date(today.getFullYear(), today.getMonth(), sundayDate + i);
+          document.getElementById("week-date-" + i).innerText = d.getDate() + "(" + dayNames[i] + ")"
+      }
+      renderMonthCalendar();
+
+      const totalTime = end - start;
+      const passedTime = today - start;
+
+      let percent = (passedTime / totalTime) * 100;
+      if (percent < 0) percent = 0;
+      if (percent > 100) percent = 100;
+
+      const leftDays = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+
+      document.getElementById("d-day").innerText = "D-" + leftDays;
+      document.getElementById("percent-text").innerText = percent.toFixed(2) + "%";
+      document.getElementById("bar").value = percent;
+    };
+
+    // 2. [JS] 자격증 칸 클릭 시 사진 선택창 열기
+    let currentTargetLi = null;
+
+    function selectCert(liElement) {
+      currentTargetLi = liElement;
+      document.getElementById("photo-picker").click();
+    }
+
+    // 3. [JS] 사진 선택 시 기존 글자 지우고 합격 사진 넣기
+    function applyPhoto(event) {
+      const file = event.target.files[0];
+      if (!file || !currentTargetLi) return;
+
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.className = "cert-photo";
+      img.alt = "합격 사진";
+
+      currentTargetLi.innerHTML = "";
+      currentTargetLi.style.padding = "5px";
+      currentTargetLi.style.borderStyle = "solid";
+      currentTargetLi.appendChild(img);
+      event.target.value = "";
+    }
+
+    // 4. [JS] 새 자격증 칸 추가
+    function addCert() {
+      const input = document.getElementById("new-cert");
+      if (input.value === "") return;
+
+      const li = document.createElement("li");
+      li.className = "cert-item";
+      li.innerText = input.value;
+      li.onclick = function() { selectCert(this); };
+
+      document.getElementById("cert-list").appendChild(li);
+      input.value = "";
+    }
+    
+    // 5. [JS] 달력 '+' 버튼으로 공부/일과 일정 추가하기
+    let selectedAreaId = "";
+
+    function openModal(areaId) {
+        selectedAreaId = areaId;
+     // 여기에 plan-modal의 style.display를 "block"으로 바꾸는 코드를 적어보세요!
+    document.getElementById("plan-modal").style.display = "block";
+    }
+  
+    function closeModal() {
+    // 여기에 plan-modal의 style.display를 "none"으로 바꾸는 코드를 적어보세요!
+    document.getElementById("plan-modal").style.display = "none";
+    }
+
+    function savePlan() {
+        const type = document.getElementById("plan-type").value;
+        const textInput = document.getElementById("plan-text");
+        if (textInput.value === "") return;
+
+        const badge = document.createElement("div");
+        badge.innerText = textInput.value;
+
+        // if / else 문으로 type === "study" 이면 badge.className = "badge-study", 아니면 "badge-duty" 지정하기!
+        if (type == "study")
+        {
+            badge.className= "badge-study";
+        }
+        else{
+            badge.className = "badge-duty";
+        }
+      // document.getElementById(selectedAreaId).appendChild(badge) 로 해당 날짜 칸에 넣기!
+        document.getElementById(selectedAreaId).appendChild(badge)
+        textInput.value = "";
+        closeModal();
+    }
+        // 이번 달 전체 캘린더 자동 생성하기
+    function renderMonthCalendar(){
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = today.getMonth();
+            
+        document.getElementById("month-title").innerText = "🗓️ " + year + "년 " + (month + 1) + "월 전체 일정";
+            
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month+ 1, 0).getDate();
+        const grid = document.getElementById("month-grid");
+        grid.innerHTML="";
+            
+        for( let i =0; i<firstDay; i++){
+            const emptyCell = document.createElement("div");
+            grid.appendChild(emptyCell);
+        }
+        for (let day = 1; day <= lastDate; day++){
+            const cell = document.createElement("div");
+            cell.innerText = day;
+            
+            if( day == today.getDate()){
+                cell.classList.add("today-cell");
+            }
+            
+            grid.appendChild(cell);
+        }
+    }
+
+  </script>
+
+</body>
+</html>
