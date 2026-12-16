@@ -116,6 +116,32 @@
         margin-top: 4px;
 }
 
+    /* 7열 한 달 달력 격자*/
+    .month-grid{
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+    .month-header div{
+        text-align: center;
+        font-weight: bold;
+        padding: 6px 0;
+        color: #1b4332;;
+    }
+    .month-cell{
+        min-height: 70px;
+        border: 1px solid #c7d9c9;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 13px;
+        background-color: #ffffff;
+    }
+    .today-cell{
+        background-color: #d8f3dc;
+        border: 2px solid #2d6a4f;
+        font-weight: bold;
+    }
+
     /* [CSS] 자격증 격자(Grid) 및 합격 사진 스타일 */
     .cert-grid {
       display: grid;                          /* 바둑판 격자 배치 */
@@ -192,6 +218,7 @@
       <h3>🌲 대시보드 메뉴</h3>
       <a href="#sec-dday">🎖️ 전역일 계산기</a>
       <a href="#sec-calendar">📅 일정 관리</a>
+      <a href="#sec-month-calendar">🗓️ 월간 달력</a>
       <a href="#sec-workout">💪 운동 일기</a>
       <a href="#sec-cert">📜 목표 자격증</a>
     </nav>
@@ -210,37 +237,37 @@
         <h2>📅 일정 관리 (공부 / 일과 분리)</h2>
         <div class="week-row">
             <div class="day-box">
-                <span>12</span>
+                <span id = "week-date-0"></span>
                 <div id="plan-area0"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area0')">+</button>
             </div>
             <div class="day-box">
-                <span>13</span>
+                <span id = "week-date-1"></span>
                 <div id="plan-area1"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area1')">+</button>
             </div>
             <div class="day-box">
-                <span>14</span>
+                <span id = "week-date-2"></span>
                 <div id="plan-area2"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area2')">+</button>
             </div>
             <div class="day-box">
-                <span>15</span>
+                <span id = "week-date-3"></span>
                 <div id="plan-area3"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area3')">+</button>
             </div>
             <div class="day-box">
-                <span>16</span>
+                <span id = "week-date-4"></span>
                 <div id="plan-area4"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area4')">+</button>
             </div>
             <div class="day-box">
-                <span>17</span>
+                <span id = "week-date-5"></span>
                 <div id="plan-area5"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area5')">+</button>
             </div>
             <div class="day-box">
-                <span>18</span>
+                <span id = "week-date-6"></span>
                 <div id="plan-area6"></div>
                 <button type="button" class="plus-btn" onclick="openModal('plan-area6')">+</button>
             </div>
@@ -256,6 +283,16 @@
           <button type="button" class="add-btn" onclick="savePlan()">등록</button>
           <button type="button" onclick="closeModal()">취소</button>
         </div>
+      </section>
+      
+      <!-- 2-2. 이번 달 전체 캘린더 -->
+      <section id="sec-month-calendar" class = "card">
+          <h2 id="month-title">🗓️ 이번 달 전체 일정</h2>
+          <!-- 요일 헤더 -->
+          <div class = "month-grid month-header">
+            <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+          </div>
+          <div id = "month-grid" class = "month-grid"></div>
       </section>
 
       <!-- 3. 운동 기록 -->
@@ -407,6 +444,16 @@
       const start = new Date("2025-08-25");
       const end = new Date("2027-02-24");
       const today = new Date();
+      
+      //켈린더 날짜 계산
+      const sundayDate = today.getDate() - today.getDay();
+      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+      
+      for(let i=0; i<7; i++){
+          const d = new Date(today.getFullYear(), today.getMonth(), sundayDate + i);
+          document.getElementById("week-date-" + i).innerText = d.getDate() + "(" + dayNames[i] + ")"
+      }
+      renderMonthCalendar();
 
       const totalTime = end - start;
       const passedTime = today - start;
@@ -469,7 +516,7 @@
      // 여기에 plan-modal의 style.display를 "block"으로 바꾸는 코드를 적어보세요!
     document.getElementById("plan-modal").style.display = "block";
     }
-
+  
     function closeModal() {
     // 여기에 plan-modal의 style.display를 "none"으로 바꾸는 코드를 적어보세요!
     document.getElementById("plan-modal").style.display = "none";
@@ -495,7 +542,36 @@
         document.getElementById(selectedAreaId).appendChild(badge)
         textInput.value = "";
         closeModal();
-}
+    }
+        // 이번 달 전체 캘린더 자동 생성하기
+    function renderMonthCalendar(){
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = today.getMonth();
+            
+        document.getElementById("month-title").innerText = "🗓️ " + year + "년 " + (month + 1) + "월 전체 일정";
+            
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month+ 1, 0).getDate();
+        const grid = document.getElementById("month-grid");
+        grid.innerHTML="";
+            
+        for( let i =0; i<firstDay; i++){
+            const emptyCell = document.createElement("div");
+            grid.appendChild(emptyCell);
+        }
+        for (let day = 1; day <= lastDate; day++){
+            const cell = document.createElement("div");
+            cell.innerText = day;
+            
+            if( day == today.getDate()){
+                cell.classList.add("today-cell");
+            }
+            
+            grid.appendChild(cell);
+        }
+    }
+
   </script>
 
 </body>
